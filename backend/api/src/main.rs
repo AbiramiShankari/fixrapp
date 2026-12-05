@@ -1,16 +1,21 @@
+mod authorization;
+mod error;
+mod hierarchy;
+mod security;
+#[cfg(test)]
+mod test_support;
+
 use axum::{
     Json, Router,
-    extract::{
-        State, WebSocketUpgrade,
-        ws::{Message, WebSocket},
-    },
+    extract::State,
     http::StatusCode,
     response::IntoResponse,
-    routing::get,
+    routing::{get, post},
 };
+use fixr_domain::auth::AuthCrypto;
 use serde::Serialize;
-use sqlx::MySqlPool;
-use std::{env, sync::Arc};
+use sqlx::{MySqlPool, mysql::MySqlPoolOptions};
+use std::{env, sync::Arc, time::Duration};
 
 #[derive(Clone)]
 struct AppState {
@@ -24,16 +29,43 @@ struct Health {
 
 #[tokio::main]
 async fn main() {
+    dotenvy::dotenv().ok();
     tracing_subscriber::fmt()
         .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
         .init();
     let database_url = env::var("DATABASE_URL").expect("DATABASE_URL must be configured");
-    let pool = MySqlPool::connect_lazy(&database_url).expect("DATABASE_URL must be valid");
-    let state = Arc::new(AppState { pool });
-    let app = Router::new()
+    let pool = MySqlPoolOptions::new()
+        .acquire_timeout(Duration::from_secs(2))
+        .connect_lazy(&database_url)
+        .expect("DATABASE_URL must be valid");
+    let health_state = Arc::new(AppState { pool: pool.clone() });
+    let jwt_secret = env::var("JWT_SECRET").expect("JWT_SECRET must be configured");
+    let security_state = security::SecurityState {
+        pool,
+        crypto: AuthCrypto::new(jwt_secret.as_bytes(), "fixr", "fixr-api")
+            .expect("JWT_SECRET must contain at least 32 bytes"),
+        rate_limiter: security::AuthRateLimiter::default(),
+    };
+    let health_routes = Router::new()
         .route("/api/v1/health", get(health))
-        .route("/api/v1/ws", get(ws))
-        .with_state(state);
+        .with_state(health_state);
+    let security_routes = Router::new()
+        .route("/api/v1/auth/register", post(security::register))
+        .route("/api/v1/auth/login", post(security::login))
+        .route("/api/v1/auth/refresh", post(security::refresh))
+        .route("/api/v1/auth/logout", post(security::logout))
+        .route(
+            "/api/v1/auth/change-password",
+            post(security::change_password),
+        )
+        .route("/api/v1/auth/me", get(security::me))
+        .route(
+            "/api/v1/auth/authorize/{permission}",
+            get(security::authorize_permission),
+        )
+        .route("/api/v1/ws", get(security::websocket))
+        .with_state(security_state);
+    let app = health_routes.merge(security_routes);
     let addr = format!(
         "{}:{}",
         env::var("API_HOST").unwrap_or_else(|_| "127.0.0.1".into()),
@@ -42,8 +74,11 @@ async fn main() {
     let listener = tokio::net::TcpListener::bind(&addr)
         .await
         .expect("API bind failed");
-    tracing::info!(%addr,"ID FIXR API listening");
-    axum::serve(listener, app).await.expect("API server failed");
+    tracing::info!(%addr,"Fixr API listening");
+    axum::serve(listener, app)
+        .with_graceful_shutdown(shutdown_signal())
+        .await
+        .expect("API server failed");
 }
 async fn health(State(state): State<Arc<AppState>>) -> impl IntoResponse {
     let database = if sqlx::query_scalar::<_, i32>("SELECT 1")
@@ -68,16 +103,9 @@ async fn health(State(state): State<Arc<AppState>>) -> impl IntoResponse {
         }),
     )
 }
-async fn ws(ws: WebSocketUpgrade) -> impl IntoResponse {
-    ws.on_upgrade(socket)
-}
-async fn socket(mut socket: WebSocket) {
-    while let Some(Ok(message)) = socket.recv().await {
-        if matches!(message, Message::Close(_)) {
-            break;
-        }
-        if socket.send(message).await.is_err() {
-            break;
-        }
+async fn shutdown_signal() {
+    if let Err(error) = tokio::signal::ctrl_c().await {
+        tracing::error!(%error, "failed to install shutdown signal handler");
     }
+    tracing::info!("Fixr API shutdown requested");
 }

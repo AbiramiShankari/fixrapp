@@ -1,6 +1,6 @@
 ---
 name: react-native-expo
-description: Build robust Expo Router applications for ID FIXR roles.
+description: Build robust Expo Router applications for Fixr roles.
 ---
 # Expo rules
 Use Expo Router route groups for auth and role shells; typed params and native navigation semantics. Share tokens and contracts, not web layout code. Respect safe areas, back behavior, text scaling, dark/high-contrast settings, 44px targets and iOS/Android differences.

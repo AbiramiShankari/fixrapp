@@ -1,1 +1,1 @@
-{"expo":{"name":"ID FIXR","slug":"id-fixr","scheme":"idfixr","version":"1.0.0","plugins":["expo-router"],"ios":{"bundleIdentifier":"com.idfixr.customer"},"android":{"package":"com.idfixr.customer"}}}
+{"expo":{"name":"Fixr Customer","slug":"fixr-customer","scheme":"idfixr","version":"1.0.0","plugins":["expo-router"],"ios":{"bundleIdentifier":"com.idfixr.customer"},"android":{"package":"com.idfixr.customer"}}}

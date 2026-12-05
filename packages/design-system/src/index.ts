@@ -1,0 +1,11 @@
+export const colors = {primary:'#1E5BD8',navy:'#0F2A52',orange:'#FF7A1A',sky:'#8EBBFF',peach:'#FFE6D1',cloud:'#F7F9FC',white:'#FFFFFF',ink:'#12233F',muted:'#637188',border:'#E4E9F1',success:'#178A5B',warning:'#C96A12',danger:'#C73A4A',info:'#2878C7'} as const;
+export const spacing = {0:0,1:4,2:8,3:12,4:16,5:20,6:24,8:32,10:40,12:48,16:64} as const;
+export const radii = {sm:8,md:12,lg:18,xl:24,pill:999} as const;
+export const typography = {family:"Inter, ui-sans-serif, system-ui, sans-serif",sizes:{xs:12,sm:14,md:16,lg:18,xl:24,display:34},weights:{regular:400,medium:500,semibold:600,bold:700}} as const;
+export const shadows = {card:'0 8px 28px rgba(15,42,82,.08)',raised:'0 16px 44px rgba(15,42,82,.14)'} as const;
+export const breakpoints = {sm:640,md:768,lg:1024,xl:1280} as const;
+export const componentVariants = {button:['primary','secondary','outline','ghost','danger'],input:['default','error','disabled'],card:['plain','interactive','elevated'],status:['requested','confirmed','assigned','onTheWay','inProgress','completed','paid','cancelled']} as const;
+export const iconStandard = {library:'Lucide',strokeWidth:1.8,sizes:{sm:16,md:20,lg:24},rule:'Never use emoji as interface icons'} as const;
+export const accessibility = {minimumTouchTarget:44,minimumTextScale:1,focusRing:{width:3,color:colors.sky,offset:2},reducedMotion:'respect-system'} as const;
+export const fieldStates = ['default','focused','filled','disabled','readOnly','error','success','pending'] as const;
+export const layoutIntent = {web:['table','filters','dashboard','form','detailPanel'],mobile:['list','stepForm','bottomSheet','nativeStack','tabBar']} as const;

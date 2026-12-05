@@ -1,23 +1,17 @@
-use serde::{Deserialize, Serialize};
+pub mod auth;
+pub mod billing;
+pub mod catalogue;
+pub mod communications;
+pub mod customers;
+pub mod inventory;
+pub mod jobs;
+pub mod organizations;
+pub mod payments;
+pub mod reporting;
+pub mod support;
+pub mod workforce;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum JobStatus {
-    Requested,
-    Quoted,
-    Confirmed,
-    Assigned,
-    OnTheWay,
-    Arrived,
-    InProgress,
-    Completed,
-    Paid,
-    Reviewed,
-    Rescheduled,
-    OnHold,
-    Cancelled,
-    Disputed,
-}
+pub use jobs::JobStatus;
 
 #[derive(Debug, thiserror::Error)]
 pub enum DomainError {

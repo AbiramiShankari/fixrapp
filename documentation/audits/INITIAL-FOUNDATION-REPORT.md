@@ -17,7 +17,7 @@
 ## Commands and results
 - `pnpm install`: passed; lockfile generated. pnpm reported three transitive deprecations and one React peer warning for later dependency review.
 - `pnpm typecheck`: passed for all nine TypeScript packages/apps.
-- `pnpm --filter @id-fixr/admin-web build`: passed; `/`, `/login`, and `/dashboard` statically generated.
+- `pnpm --filter @fixr/admin-web build`: passed; `/`, `/login`, and `/dashboard` statically generated.
 - `cargo check --workspace`: passed with non-blocking unused-dependency/workspace-field warnings.
 - `cargo test --workspace`: passed; no behavioral tests exist yet (0 tests), so this is compile/test-harness evidence only.
 - `cargo fmt --all -- --check`: initially identified formatting; `cargo fmt --all` applied it and the follow-up check passed.

@@ -1,6 +1,6 @@
 ---
 name: ui-ux-design
-description: Design premium, accessible ID FIXR web and mobile screens.
+description: Design premium, accessible Fixr web and mobile screens.
 ---
 # UI/UX workflow
 Before a screen, identify role, job-to-be-done, primary action, urgency and device context. Reuse tokens from `packages/design-system`; do not invent local colors/radii. Map loading, empty, error, success, offline and permission-denied states before polishing.

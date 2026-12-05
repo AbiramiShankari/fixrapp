@@ -1,1 +1,1 @@
-{"expo":{"name":"ID FIXR Admin","slug":"id-fixr-admin","scheme":"idfixradmin","version":"1.0.0","plugins":["expo-router"],"ios":{"bundleIdentifier":"com.idfixr.admin"},"android":{"package":"com.idfixr.admin"}}}
+{"expo":{"name":"Fixr Admin Mobile","slug":"fixr-admin-mobile","scheme":"idfixradmin","version":"1.0.0","plugins":["expo-router"],"ios":{"bundleIdentifier":"com.idfixr.admin"},"android":{"package":"com.idfixr.admin"}}}

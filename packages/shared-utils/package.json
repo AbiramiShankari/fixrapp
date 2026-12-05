@@ -1,1 +1,1 @@
-{"name":"@id-fixr/shared-utils","version":"0.1.0","private":true,"type":"module","exports":{".":"./src/index.ts"},"scripts":{"typecheck":"tsc --noEmit"}}
+{"name":"@fixr/shared-utils","version":"0.1.0","private":true,"type":"module","exports":{".":"./src/index.ts"},"scripts":{"typecheck":"tsc --noEmit"}}

@@ -1,6 +1,6 @@
 ---
 name: frontend-development
-description: Build accessible Next.js application features for ID FIXR.
+description: Build accessible Next.js application features for Fixr.
 ---
 # Frontend rules
 Use App Router and Server Components by default; add client boundaries only for interaction. Keep routes thin, domain-independent UI reusable, and server/API access typed through `api-client`. Strict TypeScript; no `any`, unchecked assertions or duplicated status constants. Use semantic HTML, labelled controls, logical headings, focus management and keyboard-complete dialogs/menus.

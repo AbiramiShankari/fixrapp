@@ -1,4 +1,4 @@
-# ID FIXR Engineering Rules
+# Fixr Engineering Rules
 
 ## Scope and architecture
 - Work only in this repository. Four independent clients use one Rust modular-monolith backend and one MySQL database.
