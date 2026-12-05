@@ -26,7 +26,11 @@ Last updated: 2026-12-05
 - Phase 1: **Complete**
 - Phase 2 Milestone 2.0 (architecture/contracts): **Complete; reviewed**
 - Phase 2 Milestone 2.1 (backend modularization/test harness): **Complete; reviewed**
-- Phase 2 Milestone 2.2: **Started — migration and authorization foundation**
+- Phase 2 Milestone 2.2: **Complete**
+- Phase 2 Milestone 2.3 (Roles, invitations, and team): **Complete (Formally Closed)**
+- Phase 2 Milestone 2.4 (Service catalogue and areas): **Complete (Formally Closed 2026-12-05; Admin Mobile verified on Expo Web, native device/emulator pending)**
+- Phase 2 Milestone 2.5 (Customers, customer addresses & CRM): **Complete — awaiting formal closure**
+- Phase 2 Milestone 2.6 (Jobs, booking & dispatch): **Complete — awaiting formal closure**
 - Catalogue, customer, job, dispatch, and other later product slices: **Not started**
 
 ## Phase 2 foundation work
@@ -50,8 +54,8 @@ Last updated: 2026-12-05
 - [x] Verify transactional synthetic backfill rollback, duplicate-manifest rejection, branch authorization, and composite-FK isolation
 - [x] Verify 26-field Admin Web/Admin Mobile hierarchy contract parity
 - [x] Run Rust tests, Phase 1 database regression, workspace typecheck, and application builds
-- [ ] Rehearse fresh installation on a separately approved disposable empty schema
-- [ ] Implement protected hierarchy APIs and Admin Web/Admin Mobile setup screens
+- [x] Rehearse fresh installation on a separately approved disposable empty schema (`fixr_migration_rehearsal`)
+- [x] Implement protected hierarchy APIs and Admin Web/Admin Mobile setup screens
 
 ## Remaining limitations carried forward
 

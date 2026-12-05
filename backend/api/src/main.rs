@@ -1,7 +1,13 @@
 mod authorization;
+mod billing;
+mod catalogue;
+mod customers;
 mod error;
 mod hierarchy;
+mod jobs;
+mod payments;
 mod security;
+mod team;
 #[cfg(test)]
 mod test_support;
 
@@ -64,8 +70,23 @@ async fn main() {
             get(security::authorize_permission),
         )
         .route("/api/v1/ws", get(security::websocket))
-        .with_state(security_state);
-    let app = health_routes.merge(security_routes);
+        .with_state(security_state.clone());
+    let hierarchy_routes = hierarchy::router(security_state.clone());
+    let team_routes = team::router(security_state.clone());
+    let catalogue_routes = catalogue::router(security_state.clone());
+    let customer_routes = customers::router(security_state.clone());
+    let job_routes = jobs::router(security_state.clone());
+    let billing_routes = billing::router(security_state.clone());
+    let payment_routes = payments::router(security_state);
+    let app = health_routes
+        .merge(security_routes)
+        .merge(hierarchy_routes)
+        .merge(team_routes)
+        .merge(catalogue_routes)
+        .merge(customer_routes)
+        .merge(job_routes)
+        .merge(billing_routes)
+        .merge(payment_routes);
     let addr = format!(
         "{}:{}",
         env::var("API_HOST").unwrap_or_else(|_| "127.0.0.1".into()),
