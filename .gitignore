@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.expo/
+dist/
+target/
+.env
+*.log
+*.tsbuildinfo
+.turbo/
+/work/
+/outputs/

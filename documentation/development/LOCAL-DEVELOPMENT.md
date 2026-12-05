@@ -1,0 +1,4 @@
+# Local Development
+Run `pnpm install`, copy `.env.example` to `.env`, create a MySQL 8 database, and apply the SQL migration. Use `pnpm --filter @id-fixr/admin-web dev`, `pnpm --filter @id-fixr/admin-mobile dev`, `pnpm --filter @id-fixr/technician-mobile dev`, and `pnpm --filter @id-fixr/customer-mobile dev`. Start Rust with `cargo run -p fixr-api` and `cargo run -p fixr-worker`.
+
+Expo uses ports 8081/8082/8083. For a physical phone, set `EXPO_PUBLIC_API_URL` to the development machine LAN IP, keep phone and machine on the same trusted network, and scan each Metro QR in Expo Go. Bind MySQL to loopback only. Check ports with `scripts/dev/check-ports.ps1`; verify API with `scripts/health-check/api.ps1`. Stop only the PID shown for this repository—never kill all Node/Rust processes globally.

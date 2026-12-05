@@ -1,0 +1,2 @@
+# System Architecture
+Four independently deployable clients call a versioned Axum API. The Rust backend is a modular monolith: HTTP/WebSocket adapters depend on domain/application modules; SQLx repositories and external providers are infrastructure. MySQL is the system of record and every tenant-owned query includes organization identity derived from the authenticated principal, never request input. Workers handle durable notifications and background work. Real-time job, location, and chat events use the shared WebSocket channel.

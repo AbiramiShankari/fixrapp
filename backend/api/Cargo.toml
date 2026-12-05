@@ -1,0 +1,13 @@
+[package]
+name = "fixr-api"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+fixr-domain = { path = "../domain" }

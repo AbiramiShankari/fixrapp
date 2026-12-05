@@ -1,0 +1,2 @@
+# Database Architecture
+MySQL 8 stores binary UUIDs for tenant and business identities, UTC microsecond timestamps, explicit foreign keys and scoped indexes. Organizations own users, services, jobs and history. Roles can be platform or organization scoped; permissions are initially JSON but authorization is enforced in Rust. Job status changes and financial actions require transactions and append-only audit/history records. Migrations are forward-only and reviewed for online safety.

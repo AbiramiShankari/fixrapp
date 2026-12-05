@@ -1,0 +1,2 @@
+# Design System
+Royal blue `#1E5BD8` is the primary action/focus color, navy `#0F2A52` anchors trusted navigation, orange `#FF7A1A` highlights high-intent customer and technician actions, sky `#8EBBFF`, peach `#FFE6D1`, and cloud `#F7F9FC` support emphasis and surfaces. Use Inter/system sans, 4px spacing increments, 8/12/18/24px radii, restrained elevation, Lucide-style 1.8px icons, minimum 44px touch targets, visible focus, and WCAG AA contrast. Desktop favors dense scanability; mobile favors one-handed next actions.
